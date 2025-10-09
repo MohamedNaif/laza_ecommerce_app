@@ -1,6 +1,7 @@
 class Routes {
   // ============== Auth routes ========================================
   static const String login = '/login';
+  static const String signup = '/signup';
   static const String products = '/products';
   static const String categories = '/categories';
   static const String brands = '/brands';

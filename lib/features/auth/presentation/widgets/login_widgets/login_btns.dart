@@ -15,21 +15,19 @@ import 'package:go_router/go_router.dart';
 import 'package:toastification/toastification.dart';
 
 class LoginBtns extends StatelessWidget {
-  LoginBtns({
+  const LoginBtns({
     super.key,
     required this.formKey,
     this.loginCubit,
     required this.authCubit,
-    required this.countryCodeCallBack,
-    required this.phoneController,
+    required this.emailController,
     required this.passwordController,
   });
 
   final GlobalKey<FormState> formKey;
   final dynamic loginCubit; // compatibility; not used
   final AuthCubit authCubit;
-  final Function(String) countryCodeCallBack;
-  final TextEditingController phoneController;
+  final TextEditingController emailController;
   final TextEditingController passwordController;
 
   @override
@@ -40,7 +38,7 @@ class LoginBtns extends StatelessWidget {
           CustomToast(
             context: context,
             type: ToastificationType.error,
-            header: "اسم المستخدم او رقم الهاتف غير صحيح".tr(),
+            header: "اسم المستخدم او رقم الهاتف غير صحيح",
           ).showBottomToast();
         } else if (state is AuthAuthenticated) {
           // In this backend, role is not provided in tokens. Proceed to home on success.
@@ -57,13 +55,13 @@ class LoginBtns extends StatelessWidget {
             CustomToast(
               context: context,
               type: ToastificationType.error,
-              header: "اسم المستخدم او رقم الهاتف غير صحيح".tr(),
+              header: "اسم المستخدم او رقم الهاتف غير صحيح",
             ).showBottomToast();
             return;
           } else {
             CustomToast(
               context: context,
-              header: "تم تسجيل الدخول بنجاح أهلاً بك".tr(),
+              header: "تم تسجيل الدخول بنجاح أهلاً بك",
             ).showBottomToast();
 
             // log('==userId=====: ${AppSharedPreferences.getString(key: AppStrings.userId)}');
@@ -84,18 +82,18 @@ class LoginBtns extends StatelessWidget {
             CustomButton(
               isLoading: state is AuthLoading,
               widget: Text(
-                'تسجيل الدخول'.tr(),
+                'تسجيل الدخول',
                 style: AppTextStyles.semiBold16.copyWith(
                   color: AppColors.white,
                 ),
               ),
               onTap: () {
-                final cc = countryCodeCallBack('+964');
+                
 
                 if (formKey.currentState!.validate()) {
                   // This backend expects email+password; phone UI retained but unused here.
                   authCubit.login(
-                    phoneController.text.trim(), // treat as email
+                    emailController.text.trim(), // treat as email
                     passwordController.text.trim(),
                   );
                 }
@@ -106,7 +104,7 @@ class LoginBtns extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  'ليس لديكِ حساب؟'.tr(),
+                  'ليس لديكِ حساب؟',
                   style: AppTextStyles.regular14.copyWith(
                     color: AppColors.textSubtle,
                   ),
@@ -119,10 +117,10 @@ class LoginBtns extends StatelessWidget {
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   ),
                   onPressed: () {
-                    context.push(Routes.createAccount);
+                    context.push(Routes.signup);
                   },
                   child: Text(
-                    'إنشاء حساب'.tr(),
+                    'إنشاء حساب',
                     style: AppTextStyles.regular14.copyWith(
                       color: AppColors.primary1,
                     ),

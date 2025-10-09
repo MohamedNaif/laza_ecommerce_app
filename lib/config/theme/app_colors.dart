@@ -7,7 +7,7 @@ abstract class AppColors {
   );
 
   // Primary brand (aliases preserved)
-  static const Color primary1 = Color(0xffA23535);
+  static const Color primary1 = Color(0xff9775FA);
   static const Color primary2 = Color(0xff823C37);
 
   // Primary scale and surfaces

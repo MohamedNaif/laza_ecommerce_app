@@ -1,6 +1,6 @@
 class AppAssets {
   static const String logo = 'assets/images/logo.svg';
-  static const String logoImage = 'assets/images/logo_image.png';
+  static const String logoImage = 'assets/images/laza.png';
   static const String homeIcon = 'assets/images/home_icon.svg';
   static const String ordersIcon = 'assets/images/orders_icon.svg';
   static const String walletIcon = 'assets/images/wallet_icon.svg';

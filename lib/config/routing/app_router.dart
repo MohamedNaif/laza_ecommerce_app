@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:laza_ecommerce_app/config/routing/routes.dart';
 import 'package:laza_ecommerce_app/features/auth/presentation/pages/login/login_page.dart';
+import 'package:laza_ecommerce_app/features/auth/presentation/pages/signup/signup_page.dart';
 import 'package:laza_ecommerce_app/features/home/presentation/pages/home_page.dart';
 import 'package:laza_ecommerce_app/features/products/presentation/pages/products_page.dart';
 import 'package:laza_ecommerce_app/features/products/presentation/pages/product_details_page.dart';
@@ -14,6 +15,9 @@ import 'package:laza_ecommerce_app/features/cart/presentation/pages/cart_page.da
 import 'package:laza_ecommerce_app/features/orders/presentation/pages/orders_page.dart';
 import 'package:laza_ecommerce_app/features/profile/presentation/pages/profile_page.dart';
 import 'package:laza_ecommerce_app/features/wallet/presentation/pages/wallet_page.dart';
+import 'package:laza_ecommerce_app/core/storage/cache_helper.dart';
+
+import '../../core/constants/app_strings.dart';
 // import 'package:laza_ecommerce_app/core/di/dependency_injection.dart';
 
 final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>(
@@ -71,6 +75,9 @@ final GoRouter router = GoRouter(
   navigatorKey: _rootNavigatorKey,
 
   initialLocation: () {
+    if (AppSharedPreferences.getString(key: AppStrings.accessToken)?.isNotEmpty ?? false) {
+      return Routes.home;
+    }
     return Routes.login;
   }(),
 
@@ -81,6 +88,15 @@ final GoRouter router = GoRouter(
         context: context,
         state: state,
         child: const LoginPage(),
+        textDirection: TextDirection.rtl,
+      ),
+    ),
+    GoRoute(
+      path: Routes.signup,
+      pageBuilder: (context, state) => _buildPageWithSlideTransition(
+        context: context,
+        state: state,
+        child: const SignupPage(),
         textDirection: TextDirection.rtl,
       ),
     ),
