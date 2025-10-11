@@ -43,9 +43,8 @@ class _HomePageState extends State<HomePage> {
       case 2:
         return const CartPage();
       case 3:
-        return const OrdersPage();
-      case 4:
         return const ProfilePage();
+
       default:
         return const HomePageBody();
     }
