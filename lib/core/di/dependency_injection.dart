@@ -11,6 +11,12 @@ import 'package:laza_ecommerce_app/features/products/data/repositories/products_
 import 'package:laza_ecommerce_app/features/products/domain/repositories/products_repository.dart';
 import 'package:laza_ecommerce_app/features/products/presentation/cubit/products_cubit.dart';
 
+// added imports for categories and home
+import 'package:laza_ecommerce_app/features/categories/data/datasource/categories_remote_data_source.dart';
+import 'package:laza_ecommerce_app/features/categories/data/repositories/categories_repository_impl.dart';
+import 'package:laza_ecommerce_app/features/categories/domain/repositories/categories_repository.dart';
+import 'package:laza_ecommerce_app/features/home/presentation/cubit/home_cubit.dart';
+
 final GetIt getIt = GetIt.instance;
 
 void setupDependencyInjection() {
@@ -40,5 +46,21 @@ void setupDependencyInjection() {
   );
   getIt.registerFactory<ProductsCubit>(
     () => ProductsCubit(getIt<ProductsRepository>()),
+  );
+
+  // Categories
+  getIt.registerLazySingleton<CategoriesRemoteDataSource>(
+    () => CategoriesRemoteDataSourceImpl(getIt<ApiConsumer>()),
+  );
+  getIt.registerLazySingleton<CategoriesRepository>(
+    () => CategoriesRepositoryImpl(getIt<CategoriesRemoteDataSource>()),
+  );
+
+  // Home cubit (depends on both categories & products repos)
+  getIt.registerFactory<HomeCubit>(
+    () => HomeCubit(
+      categoriesRepo: getIt<CategoriesRepository>(),
+      productsRepo: getIt<ProductsRepository>(),
+    ),
   );
 }

@@ -1,4 +1,3 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:laza_ecommerce_app/config/routing/routes.dart';
 import 'package:laza_ecommerce_app/config/theme/app_colors.dart';
@@ -15,13 +14,15 @@ class HomeCategoriesSection extends StatelessWidget {
       height: 120,
       child: Ink(
         padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(color: AppColors.primary100),
+        decoration: BoxDecoration(
+          color: AppColors.primary1.withValues(alpha: 0.1),
+        ),
         child: Column(
           children: [
             SectionHeader(
-              title: "الأقسام".tr(),
+              title: "الأقسام",
               onViewAllPressed: () {
-                context.push(Routes.categories, extra: 'الأقسام'.tr());
+                context.push(Routes.categories, extra: 'الأقسام');
               },
             ),
             Expanded(child: HomeCategoriesList()),

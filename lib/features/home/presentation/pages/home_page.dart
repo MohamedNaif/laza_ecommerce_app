@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:laza_ecommerce_app/config/routing/routes.dart';
 import 'package:laza_ecommerce_app/config/theme/app_colors.dart';
 import 'package:laza_ecommerce_app/core/constants/app_assets.dart';
+import 'package:laza_ecommerce_app/core/di/dependency_injection.dart';
 import 'package:laza_ecommerce_app/core/helper/user_helper.dart';
 import 'package:laza_ecommerce_app/features/cart/presentation/pages/cart_page.dart';
+import 'package:laza_ecommerce_app/features/home/presentation/cubit/home_cubit.dart';
 import 'package:laza_ecommerce_app/features/home/presentation/widgets/home_page_body.dart';
 import 'package:laza_ecommerce_app/features/home/presentation/widgets/bottom_navigation_bar.dart';
 import 'package:laza_ecommerce_app/features/orders/presentation/pages/orders_page.dart';
@@ -29,35 +32,22 @@ class _HomePageState extends State<HomePage> {
   }
 
   Widget _getCurrentPage() {
-    if (UserHelper.isAgent()) {
-      switch (_selectedIndex) {
-        case 0:
-          return const HomePageBody();
-        case 1:
-          return const WalletPage();
-        case 2:
-          return const CartPage();
-        case 3:
-          return const OrdersPage();
-        case 4:
-          return const ProfilePage();
-        default:
-          return const HomePageBody();
-      }
-    } else {
-      switch (_selectedIndex) {
-        case 0:
-          return const HomePageBody();
-        case 1:
-          return const WalletPage();
-        case 2:
-          return const CartPage();
-
-        case 3:
-          return const ProfilePage();
-        default:
-          return const HomePageBody();
-      }
+    switch (_selectedIndex) {
+      case 0:
+        return BlocProvider(
+          create: (context) => getIt<HomeCubit>(),
+          child: const HomePageBody(),
+        );
+      case 1:
+        return const WalletPage();
+      case 2:
+        return const CartPage();
+      case 3:
+        return const OrdersPage();
+      case 4:
+        return const ProfilePage();
+      default:
+        return const HomePageBody();
     }
   }
 

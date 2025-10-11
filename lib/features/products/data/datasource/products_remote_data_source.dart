@@ -40,9 +40,9 @@ class ProductsRemoteDataSourceImpl implements ProductsRemoteDataSource {
     required int page,
     required int pageSize,
   }) async {
-    final res = await api.post(
+    final res = await api.get(
       path: EndPoints.products,
-      body: {
+      queryParameters: {
         'searchTerm': searchTerm,
         'category': category,
         'minPrice': minPrice,
