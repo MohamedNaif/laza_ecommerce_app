@@ -18,25 +18,13 @@ class ProductsRepositoryImpl implements ProductsRepository {
 
   @override
   Future<Result<PaginatedProductsModel>> getProducts({
-    String? searchTerm,
-    String? category,
-    int? minPrice,
-    int? maxPrice,
-    bool? isInStock,
-    String? sortBy,
-    String? sortOrder,
+  
     required int page,
     required int pageSize,
   }) async {
     try {
       final data = await remote.getProducts(
-        searchTerm: searchTerm,
-        category: category,
-        minPrice: minPrice,
-        maxPrice: maxPrice,
-        isInStock: isInStock,
-        sortBy: sortBy,
-        sortOrder: sortOrder,
+       
         page: page,
         pageSize: pageSize,
       );

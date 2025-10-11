@@ -11,7 +11,7 @@ class ProductItemModel {
   final int stock;
   final double weight;
   final String color;
-  final int rating;
+  final double rating;
   final int reviewsCount;
   final int discountPercentage;
   final String sellerId;
@@ -59,7 +59,7 @@ class ProductItemModel {
       stock: (json['stock'] as num).toInt(),
       weight: (json['weight'] as num).toDouble(),
       color: json['color'] as String,
-      rating: (json['rating'] ?? 0),
+      rating: (json['rating'] ?? 0.0 as num).toDouble(),
       reviewsCount: (json['reviewsCount'] ?? 0),
       discountPercentage: (json['discountPercentage'] as num).toInt(),
       sellerId: json['sellerId'] as String,

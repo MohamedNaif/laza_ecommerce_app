@@ -3,13 +3,7 @@ import 'package:laza_ecommerce_app/features/products/data/models/product_models.
 
 abstract class ProductsRepository {
   Future<Result<PaginatedProductsModel>> getProducts({
-    String? searchTerm,
-    String? category,
-    int? minPrice,
-    int? maxPrice,
-    bool? isInStock,
-    String? sortBy,
-    String? sortOrder,
+   
     required int page,
     required int pageSize,
   });

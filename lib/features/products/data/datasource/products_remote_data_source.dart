@@ -4,13 +4,13 @@ import 'package:laza_ecommerce_app/features/products/data/models/product_models.
 
 abstract class ProductsRemoteDataSource {
   Future<PaginatedProductsModel> getProducts({
-    String? searchTerm,
-    String? category,
-    int? minPrice,
-    int? maxPrice,
-    bool? isInStock,
-    String? sortBy,
-    String? sortOrder,
+    // String? searchTerm,
+    // String? category,
+    // int? minPrice,
+    // int? maxPrice,
+    // bool? isInStock,
+    // String? sortBy,
+    // String? sortOrder,
     required int page,
     required int pageSize,
   });
@@ -30,26 +30,26 @@ class ProductsRemoteDataSourceImpl implements ProductsRemoteDataSource {
 
   @override
   Future<PaginatedProductsModel> getProducts({
-    String? searchTerm,
-    String? category,
-    int? minPrice,
-    int? maxPrice,
-    bool? isInStock,
-    String? sortBy,
-    String? sortOrder,
+    // String? searchTerm,
+    // String? category,
+    // int? minPrice,
+    // int? maxPrice,
+    // bool? isInStock,
+    // String? sortBy,
+    // String? sortOrder,
     required int page,
     required int pageSize,
   }) async {
     final res = await api.get(
       path: EndPoints.products,
       queryParameters: {
-        'searchTerm': searchTerm,
-        'category': category,
-        'minPrice': minPrice,
-        'maxPrice': maxPrice,
-        'isInStock': isInStock,
-        'sortBy': sortBy,
-        'sortOrder': sortOrder,
+      //   'searchTerm': searchTerm,
+      //   'category': category,
+      //   'minPrice': minPrice,
+      //   'maxPrice': maxPrice,
+      //   'isInStock': isInStock,
+      //   'sortBy': sortBy,
+      //   'sortOrder': sortOrder,
         'page': page,
         'pageSize': pageSize,
       },

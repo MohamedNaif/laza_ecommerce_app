@@ -5,14 +5,10 @@ import 'package:laza_ecommerce_app/config/routing/routes.dart';
 import 'package:laza_ecommerce_app/config/theme/app_colors.dart';
 import 'package:laza_ecommerce_app/core/constants/app_assets.dart';
 import 'package:laza_ecommerce_app/core/di/dependency_injection.dart';
-import 'package:laza_ecommerce_app/core/helper/user_helper.dart';
-import 'package:laza_ecommerce_app/features/cart/presentation/pages/cart_page.dart';
 import 'package:laza_ecommerce_app/features/home/presentation/cubit/home_cubit.dart';
 import 'package:laza_ecommerce_app/features/home/presentation/widgets/home_page_body.dart';
 import 'package:laza_ecommerce_app/features/home/presentation/widgets/bottom_navigation_bar.dart';
-import 'package:laza_ecommerce_app/features/orders/presentation/pages/orders_page.dart';
 import 'package:laza_ecommerce_app/features/profile/presentation/pages/profile_page.dart';
-import 'package:laza_ecommerce_app/features/wallet/presentation/pages/wallet_page.dart';
 import 'package:go_router/go_router.dart';
 
 class HomePage extends StatefulWidget {
@@ -38,11 +34,8 @@ class _HomePageState extends State<HomePage> {
           create: (context) => getIt<HomeCubit>(),
           child: const HomePageBody(),
         );
+
       case 1:
-        return const WalletPage();
-      case 2:
-        return const CartPage();
-      case 3:
         return const ProfilePage();
 
       default:
@@ -54,12 +47,8 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       extendBodyBehindAppBar: false,
-      appBar: (UserHelper.isAgent() ? _selectedIndex == 4 : _selectedIndex == 3)
-          ? null
-          : const CustomAppAppbar(),
-      body: _selectedIndex == 4
-          ? _getCurrentPage()
-          : SafeArea(child: _getCurrentPage()),
+      appBar: const CustomAppAppbar(),
+      body: SafeArea(child: _getCurrentPage()),
       bottomNavigationBar: CustomBottomNavigationBar(
         selectedIndex: _selectedIndex,
         onItemTapped: _onItemTapped,

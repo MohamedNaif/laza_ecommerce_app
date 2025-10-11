@@ -6,6 +6,7 @@ import 'package:laza_ecommerce_app/features/home/presentation/cubit/home_cubit.d
 import 'package:laza_ecommerce_app/features/home/presentation/widgets/home_widgets/home_categories_section.dart';
 import 'package:laza_ecommerce_app/features/home/presentation/widgets/home_widgets/home_filter_search_section.dart';
 import 'package:laza_ecommerce_app/features/home/presentation/widgets/home_widgets/home_product_most_sale_section.dart';
+import 'package:laza_ecommerce_app/features/products/data/models/product_models.dart';
 
 class HomePageBody extends StatefulWidget {
   const HomePageBody({super.key});
@@ -16,6 +17,7 @@ class HomePageBody extends StatefulWidget {
 
 class _HomePageBodyState extends State<HomePageBody> {
   PaginatedCategoriesModel? categories;
+  PaginatedProductsModel? products;
 
   @override
   void initState() {
@@ -31,6 +33,7 @@ class _HomePageBodyState extends State<HomePageBody> {
         if (state is HomeLoaded) {
           setState(() {
             categories = state.categories;
+            products = state.products;
           });
         }
       },
@@ -112,7 +115,9 @@ class _HomePageBodyState extends State<HomePageBody> {
               child: HomeCategoriesSection(categorys: categories),
             ),
             const SliverToBoxAdapter(child: SizedBox(height: 24)),
-            const SliverToBoxAdapter(child: ProductAlmostSalesSection()),
+             SliverToBoxAdapter(child: ProductSection(
+              products: products,
+            )),
             const SliverToBoxAdapter(child: SizedBox(height: 24)),
           ],
         );

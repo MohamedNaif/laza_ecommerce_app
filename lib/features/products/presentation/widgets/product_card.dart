@@ -9,9 +9,11 @@ import 'package:laza_ecommerce_app/core/helper/user_helper.dart';
 import 'package:laza_ecommerce_app/core/widgets/custom_button.dart';
 import 'package:laza_ecommerce_app/core/widgets/custom_cached_image.dart';
 import 'package:go_router/go_router.dart';
+import 'package:laza_ecommerce_app/features/products/data/models/product_models.dart';
 
 class ProductCard extends StatelessWidget {
-  const ProductCard({super.key});
+  const ProductCard({super.key, this.product});
+  final ProductItemModel? product;
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +37,8 @@ class ProductCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(8),
                   child: CustomCachedImage(
                     imagePath:
-                        "https://images.unsplash.com/photo-1616423641454-caa695af6a0f?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTR8fHByb2R1Y3QlMjBpbWFnZXxlbnwwfHwwfHx8MA==",
+                        product?.coverPictureUrl ??
+                        'https://via.placeholder.com/150',
                     fit: BoxFit.cover,
                   ),
                 ),
@@ -75,7 +78,7 @@ class ProductCard extends StatelessWidget {
                         ),
                       ),
                       child: Text(
-                        "الأكثر مبيعًا".tr(),
+                        "الأكثر مبيعًا",
                         style: AppTextStyles.regular12.copyWith(
                           color: AppColors.white,
                         ),
@@ -96,7 +99,7 @@ class ProductCard extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        "20000.000".tr(),
+                        product?.price.toString() ?? '0',
                         style: AppTextStyles.bold20.copyWith(
                           color: AppColors.primary1,
                         ),
@@ -104,15 +107,15 @@ class ProductCard extends StatelessWidget {
                         maxLines: 1,
                       ),
                     ),
-                    const SizedBox(width: 4),
-                    Text(
-                      "نقطة".tr(),
-                      style: AppTextStyles.regular12.copyWith(
-                        color: AppColors.textSubtle,
-                      ),
-                      overflow: TextOverflow.ellipsis,
-                      maxLines: 1,
-                    ),
+                    // const SizedBox(width: 4),
+                    // Text(
+                    //   "نقطة".tr(),
+                    //   style: AppTextStyles.regular12.copyWith(
+                    //     color: AppColors.textSubtle,
+                    //   ),
+                    //   overflow: TextOverflow.ellipsis,
+                    //   maxLines: 1,
+                    // ),
                   ],
                 ),
               ),

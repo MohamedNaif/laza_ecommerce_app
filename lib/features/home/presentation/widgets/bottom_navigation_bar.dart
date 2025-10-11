@@ -3,7 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:laza_ecommerce_app/config/theme/app_colors.dart';
 import 'package:laza_ecommerce_app/config/theme/app_style.dart';
 import 'package:laza_ecommerce_app/core/constants/app_assets.dart';
-import 'package:laza_ecommerce_app/core/helper/user_helper.dart';
+// import 'package:laza_ecommerce_app/core/helper/user_helper.dart';
 
 class CustomBottomNavigationBar extends StatelessWidget {
   final int selectedIndex;
@@ -19,31 +19,21 @@ class CustomBottomNavigationBar extends StatelessWidget {
   static const Curve _animationCurve = Curves.easeOutCubic;
 
   List<_NavItem> get _items {
-    if (UserHelper.isAgent()) {
+ 
       return [
         _NavItem(icon: AppAssets.homeIcon, label: 'الرئيسية'),
-        _NavItem(icon: AppAssets.walletIcon, label: 'محفظتي'),
-        _NavItem(icon: AppAssets.cartIcon, label: 'السلة'),
-        _NavItem(icon: AppAssets.ordersIcon, label: 'طلباتي'),
         _NavItem(icon: AppAssets.profileIcon, label: 'ملفي'),
       ];
-    } else {
-      return [
-        _NavItem(icon: AppAssets.homeIcon, label: 'الرئيسية'),
-        _NavItem(icon: AppAssets.walletIcon, label: 'محفظتي'),
-        _NavItem(icon: AppAssets.cartIcon, label: 'السلة'),
-        _NavItem(icon: AppAssets.profileIcon, label: 'ملفي'),
-      ];
-    }
+    
   }
 
   @override
   Widget build(BuildContext context) {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
     final Color barBackground = isDark
-        ? Colors.white.withOpacity(0.06)
+        ? Colors.white.withValues(alpha: 0.06)
         : Colors.white;
-    final Color shadowColor = Colors.black.withOpacity(isDark ? 0.20 : 0.08);
+    final Color shadowColor = Colors.black.withValues(alpha: isDark ? 0.20 : 0.08);
 
     return Material(
       color: Colors.transparent,

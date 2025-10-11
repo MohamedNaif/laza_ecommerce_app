@@ -22,13 +22,7 @@ class ProductsCubit extends Cubit<ProductsState> {
   }) async {
     emit(ProductsLoading());
     final res = await repo.getProducts(
-      searchTerm: searchTerm,
-      category: category,
-      minPrice: minPrice,
-      maxPrice: maxPrice,
-      isInStock: isInStock,
-      sortBy: sortBy,
-      sortOrder: sortOrder,
+     
       page: page,
       pageSize: pageSize,
     );
