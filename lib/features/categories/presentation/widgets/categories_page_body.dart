@@ -26,7 +26,7 @@ class _CategoriesPageBodyState extends State<CategoriesPageBody> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomDetailsAppbar(isFromBrand: false, title: 'الأقسام'.tr()),
+      appBar: CustomDetailsAppbar( title: 'الأقسام'.tr()),
       body: BlocConsumer<HomeCubit, HomeState>(
         listener: (context, state) {
          

@@ -27,7 +27,7 @@ class ProductDetailsPage extends StatelessWidget {
             icon: SvgPicture.asset(AppAssets.shareIcon),
           ),
         ],
-        isFromBrand: false,
+       
       ),
       body: SafeArea(child: ProductDetailsBody()),
       bottomNavigationBar: const ProductDetailsBottomBar(),

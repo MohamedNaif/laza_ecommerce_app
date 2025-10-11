@@ -7,7 +7,7 @@ import 'package:laza_ecommerce_app/features/products/data/models/product_models.
 
 class ProductSection extends StatelessWidget {
   const ProductSection({super.key, this.products});
- final PaginatedProductsModel? products;
+  final PaginatedProductsModel? products;
 
   @override
   Widget build(BuildContext context) {
@@ -20,14 +20,12 @@ class ProductSection extends StatelessWidget {
             onViewAllPressed: () {
               context.push(
                 Routes.productShowMore,
-                extra: {'title': "المنتجات"},
+                extra: {'title': "المنتجات", 'products': products},
               );
             },
           ),
           SizedBox(height: 8),
-          SizedBox(height: 300, child: HomeProductsList(
-            products: products,
-          )),
+          SizedBox(height: 300, child: HomeProductsList(products: products)),
         ],
       ),
     );

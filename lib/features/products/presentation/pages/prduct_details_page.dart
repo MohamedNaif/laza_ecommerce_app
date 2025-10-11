@@ -13,7 +13,7 @@ class ProductDetailsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomDetailsAppbar(
-        isFromBrand: false,
+        
         title: 'تفاصيل المنتج'.tr(),
 
         actions: [

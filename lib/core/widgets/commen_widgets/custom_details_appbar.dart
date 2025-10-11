@@ -7,7 +7,6 @@ class CustomDetailsAppbar extends StatelessWidget
     implements PreferredSizeWidget {
   const CustomDetailsAppbar({
     super.key,
-    required this.isFromBrand,
     required this.title,
     this.actions,
   });
@@ -15,7 +14,6 @@ class CustomDetailsAppbar extends StatelessWidget
   @override
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
   final List<Widget>? actions;
-  final bool isFromBrand;
   final String title;
 
   @override

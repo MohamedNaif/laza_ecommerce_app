@@ -182,12 +182,17 @@ final GoRouter router = GoRouter(
     ),
     GoRoute(
       path: Routes.productShowMore,
-      pageBuilder: (context, state) => _buildPageWithSlideTransition(
-        context: context,
-        state: state,
-        child: const ProductShowMorePage(title: 'المزيد'),
-        textDirection: TextDirection.rtl,
-      ),
+      pageBuilder: (context, state) {
+        final extraMap = state.extra as Map<String, dynamic>?;
+        final title = extraMap?['title'] as String? ?? 'المنتجات';
+        final products = extraMap?['products'];
+        return _buildPageWithSlideTransition(
+          context: context,
+          state: state,
+          child: ProductShowMorePage(title: title, products: products),
+          textDirection: TextDirection.rtl,
+        );
+      },
     ),
   ],
 );
