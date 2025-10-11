@@ -67,37 +67,14 @@ A production-oriented Flutter e-commerce starter implementing a feature-first, c
 
 ## Screenshots
 
-Add screenshots to the `screenshots/` folder (recommended names below) and they will be displayed here in the README.
+<img src="screenshots/splash_page.png"  width="280"/>
+<img src="screenshots/login_page.png"  width="280"/>
+<img src="screenshots/register_page.png"  width="280"/>
 
-- Recommended filenames:
-  - `screenshots/splash.png` — splash screen
-  - `screenshots/home.png` — home page / dashboard
-  - `screenshots/categories.png` — categories grid/list
-  - `screenshots/profile.png` — profile page
+<img src="screenshots/home_page.png"  width="280"/>
+<img src="screenshots/products_page.png"  width="280"/>
 
-Example (replace files with your actual screenshots):
-
-![Splash Screen](screenshots/splash.png)
-_Splash — app entry / branding_
-
-![Home Page](screenshots/home.png)
-_Home — banner, categories, featured products_
-
-![Categories](screenshots/categories.png)
-_Categories — grid / list of categories_
-
-![Profile](screenshots/profile.png)
-_Profile — user details and logout_
-
-If an image file is missing, the markdown will show a broken image placeholder in GitHub. To add screenshots:
-
-- Capture the screen on your device/emulator.
-- Save files to `screenshots/` with the recommended names.
-- Commit:  
-  git add screenshots/\* && git commit -m "Add README screenshots" && git push
-
-Recommended image constraints: PNG/JPG, width between 800–1400px for good display on GitHub.
-
+<img src="screenshots/categories_page.png"  width="280"/>
 ## How to add a new feature
 
 1. Create feature folder under `lib/features/<feature>`.

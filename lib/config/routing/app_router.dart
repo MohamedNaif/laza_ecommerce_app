@@ -11,10 +11,7 @@ import 'package:laza_ecommerce_app/features/products/presentation/pages/products
 import 'package:laza_ecommerce_app/features/products/presentation/pages/product_details_page.dart';
 import 'package:laza_ecommerce_app/features/categories/presentation/pages/categories_page.dart';
 import 'package:laza_ecommerce_app/features/home/presentation/pages/product_show_more_page.dart';
-import 'package:laza_ecommerce_app/features/cart/presentation/pages/cart_page.dart';
-import 'package:laza_ecommerce_app/features/orders/presentation/pages/orders_page.dart';
 import 'package:laza_ecommerce_app/features/profile/presentation/pages/profile_page.dart';
-import 'package:laza_ecommerce_app/features/wallet/presentation/pages/wallet_page.dart';
 
 import '../../features/splash/presentation/pages/splash_page.dart';
 
@@ -144,24 +141,8 @@ final GoRouter router = GoRouter(
         textDirection: TextDirection.rtl,
       ),
     ),
-    GoRoute(
-      path: Routes.cart,
-      pageBuilder: (context, state) => _buildPageWithSlideTransition(
-        context: context,
-        state: state,
-        child: const CartPage(),
-        textDirection: TextDirection.rtl,
-      ),
-    ),
-    GoRoute(
-      path: Routes.orders,
-      pageBuilder: (context, state) => _buildPageWithSlideTransition(
-        context: context,
-        state: state,
-        child: const OrdersPage(),
-        textDirection: TextDirection.rtl,
-      ),
-    ),
+   
+   
     GoRoute(
       path: Routes.profile,
       pageBuilder: (context, state) => _buildPageWithSlideTransition(
@@ -171,15 +152,7 @@ final GoRouter router = GoRouter(
         textDirection: TextDirection.rtl,
       ),
     ),
-    GoRoute(
-      path: Routes.wallet,
-      pageBuilder: (context, state) => _buildPageWithSlideTransition(
-        context: context,
-        state: state,
-        child: const WalletPage(),
-        textDirection: TextDirection.rtl,
-      ),
-    ),
+   
     GoRoute(
       path: Routes.productShowMore,
       pageBuilder: (context, state) {
