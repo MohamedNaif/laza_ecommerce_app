@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:laza_ecommerce_app/core/widgets/banner_slider.dart';
+import 'package:laza_ecommerce_app/features/categories/data/models/category_model.dart';
 import 'package:laza_ecommerce_app/features/home/presentation/cubit/home_cubit.dart';
 import 'package:laza_ecommerce_app/features/home/presentation/widgets/home_widgets/home_categories_section.dart';
 import 'package:laza_ecommerce_app/features/home/presentation/widgets/home_widgets/home_filter_search_section.dart';
@@ -14,6 +15,8 @@ class HomePageBody extends StatefulWidget {
 }
 
 class _HomePageBodyState extends State<HomePageBody> {
+  PaginatedCategoriesModel? categories;
+
   @override
   void initState() {
     super.initState();
@@ -23,13 +26,20 @@ class _HomePageBodyState extends State<HomePageBody> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<HomeCubit, HomeState>(
+    return BlocConsumer<HomeCubit, HomeState>(
+      listener: (context, state) {
+        if (state is HomeLoaded) {
+          setState(() {
+            categories = state.categories;
+          });
+        }
+      },
       builder: (context, state) {
         // loading state - show a centered progress indicator
         if (state is HomeLoading) {
           return CustomScrollView(
-            slivers: [
-              const SliverFillRemaining(
+            slivers: const [
+              SliverFillRemaining(
                 hasScrollBody: false,
                 child: Center(child: CircularProgressIndicator()),
               ),
@@ -98,8 +108,9 @@ class _HomePageBodyState extends State<HomePageBody> {
               ),
             ),
             const SliverToBoxAdapter(child: SizedBox(height: 24)),
-            // These sections can internally read the HomeCubit if they need the data.
-            const SliverToBoxAdapter(child: HomeCategoriesSection()),
+            SliverToBoxAdapter(
+              child: HomeCategoriesSection(categorys: categories),
+            ),
             const SliverToBoxAdapter(child: SizedBox(height: 24)),
             const SliverToBoxAdapter(child: ProductAlmostSalesSection()),
             const SliverToBoxAdapter(child: SizedBox(height: 24)),
