@@ -15,9 +15,9 @@ import 'package:laza_ecommerce_app/features/cart/presentation/pages/cart_page.da
 import 'package:laza_ecommerce_app/features/orders/presentation/pages/orders_page.dart';
 import 'package:laza_ecommerce_app/features/profile/presentation/pages/profile_page.dart';
 import 'package:laza_ecommerce_app/features/wallet/presentation/pages/wallet_page.dart';
-import 'package:laza_ecommerce_app/core/storage/cache_helper.dart';
 
-import '../../core/constants/app_strings.dart';
+import '../../features/splash/presentation/pages/splash_page.dart';
+
 // import 'package:laza_ecommerce_app/core/di/dependency_injection.dart';
 
 final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>(
@@ -75,13 +75,19 @@ final GoRouter router = GoRouter(
   navigatorKey: _rootNavigatorKey,
 
   initialLocation: () {
-    if (AppSharedPreferences.getString(key: AppStrings.accessToken)?.isNotEmpty ?? false) {
-      return Routes.home;
-    }
-    return Routes.login;
+    return Routes.splash;
   }(),
 
   routes: [
+    GoRoute(
+      path: Routes.splash,
+      pageBuilder: (context, state) => _buildPageWithSlideTransition(
+        context: context,
+        state: state,
+        child: const SplashPage(),
+        textDirection: TextDirection.rtl,
+      ),
+    ),
     GoRoute(
       path: Routes.login,
       pageBuilder: (context, state) => _buildPageWithSlideTransition(

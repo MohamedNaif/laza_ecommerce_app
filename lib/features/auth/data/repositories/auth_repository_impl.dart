@@ -1,6 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:laza_ecommerce_app/core/api/result.dart';
+import 'package:laza_ecommerce_app/core/constants/app_strings.dart';
 import 'package:laza_ecommerce_app/core/errors/failures.dart';
+import 'package:laza_ecommerce_app/core/storage/cache_helper.dart';
 import 'package:laza_ecommerce_app/features/auth/data/datasource/auth_remote_data_source.dart';
 import 'package:laza_ecommerce_app/features/auth/data/models/auth_models.dart';
 import 'package:laza_ecommerce_app/features/auth/domain/repositories/auth_repository.dart';
@@ -16,6 +18,15 @@ class AuthRepositoryImpl implements AuthRepository {
   }) async {
     try {
       final data = await remote.login(email: email, password: password);
+      // save token and refreshToken to local storage
+      AppSharedPreferences.setString(
+        key: AppStrings.accessToken,
+        value: data.accessToken,
+      );
+      AppSharedPreferences.setString(
+        key: AppStrings.refreshToken,
+        value: data.refreshToken,
+      );
       return Success(data);
     } catch (e) {
       return FailureResult(_mapError(e));

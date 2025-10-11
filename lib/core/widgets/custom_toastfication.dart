@@ -21,7 +21,7 @@ class CustomToast {
 
     toastification.show(
       primaryColor: type == ToastificationType.success
-          ? AppColors.primary600
+          ? AppColors.primary1
           : null,
       context: context,
       dragToClose: true,

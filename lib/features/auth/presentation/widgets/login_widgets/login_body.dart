@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:go_router/go_router.dart';
-import 'package:laza_ecommerce_app/config/routing/routes.dart';
 import 'package:laza_ecommerce_app/config/theme/app_colors.dart';
 import 'package:laza_ecommerce_app/config/theme/app_style.dart';
 import 'package:laza_ecommerce_app/core/constants/app_assets.dart';
