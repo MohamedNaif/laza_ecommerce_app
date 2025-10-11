@@ -1,105 +1,133 @@
-# laza_ecommerce_app
+🛍️ Laza E-Commerce App
 
-A production-oriented Flutter e-commerce starter implementing a feature-first, clean-architecture approach (presentation / domain / data). Includes BLoC/Cubit state management, dependency injection (GetIt), network layer (Dio), and GoRouter-based routing.
+Laza is a production-ready Flutter e-commerce starter template built with a clean architecture approach (Presentation / Domain / Data layers).
+It leverages BLoC/Cubit for state management, GetIt for dependency injection, Dio for networking, and GoRouter for declarative routing.
 
-## Key features
+🚀 Key Features
 
-- Clean architecture (features divided into data / domain / presentation)
-- State management with bloc/cubit
-- Dependency Injection with GetIt
-- Network layer with Dio and an ApiConsumer abstraction
-- Named routing (GoRouter)
-- Modular features: auth, products, categories, home, cart, orders, profile, rewards, wallet, brands
-- Unit-testable repositories / data sources
+Clean Architecture – Organized into clear feature modules (Data / Domain / Presentation)
 
-## Tech stack
+State Management – Based on flutter_bloc (Cubit/BLoC)
 
-- Flutter (>= stable)
-- Dart
-- flutter_bloc
-- dio
-- get_it
-- go_router
-- flutter_svg, easy_localization (optional)
+Dependency Injection – Using GetIt
 
-## Prerequisites
+Networking – Built with Dio and an ApiConsumer abstraction layer
 
-- Flutter SDK installed and on PATH
-- Git
-- (Optional) Android Studio / VS Code for development
+Routing – Declarative, named routing via GoRouter
 
-## Quick start (Windows)
+Feature Modules – Auth, Products, Categories, Home, Cart, Orders, Profile, Rewards, Wallet, Brands
 
-1. Clone
-   - git clone <repo-url>
-   - cd e:\mentorship\week3\laza_ecommerce_app
-2. Install packages
-   - flutter pub get
-3. Add assets
-   - Place images under `assets/images/` and register them in `pubspec.yaml` if needed.
-4. Run the app
-   - flutter run -d <device-id>
-     - Example: flutter run -d windows
+Testability – Repositories and data sources are fully unit-testable
 
-## Common developer commands
+🧱 Tech Stack
+Layer	Technology
+UI / State	Flutter, flutter_bloc
+Networking	Dio
+Dependency Injection	GetIt
+Routing	GoRouter
+Localization	easy_localization (optional)
+SVG Assets	flutter_svg
+⚙️ Prerequisites
 
-- Analyze: flutter analyze
-- Format: flutter format .
-- Tests: flutter test
-- Generate code (if used): flutter pub run build_runner build --delete-conflicting-outputs
+Before you begin, make sure you have:
 
-## Configuration
+Flutter SDK installed and added to your PATH
 
-- API base URL and endpoints are configured in `lib/core/api/*` and `lib/core/api/end_points.dart`.
-- Dependency injection is wired in `lib/core/di/dependency_injection.dart`.
-- Routing configuration: `lib/config/routing/app_router.dart` and `lib/config/routing/routes.dart`.
+Git installed
 
-## Project structure (high-level)
+(Optional) Android Studio or VS Code for development and debugging
 
-- lib/
-  - core/ -> shared utilities, api, di, widgets
-  - config/ -> theme, routing
-  - features/
-    - <feature>/
-      - data/ -> models, remote/local data sources, repository implementations
-      - domain/ -> repository interfaces, use-cases
-      - presentation/ -> cubit/bloc, pages, widgets
+🏁 Getting Started (Windows Example)
 
-## Screenshots
+Clone the Repository
 
-<img src="screenshots/splash_page.png"  width="280"/>
-<img src="screenshots/login_page.png"  width="280"/>
-<img src="screenshots/register_page.png"  width="280"/>
+git clone <repo-url>
+cd e:\mentorship\week3\laza_ecommerce_app
 
-<img src="screenshots/home_page.png"  width="280"/>
-<img src="screenshots/products_page.png"  width="280"/>
 
-<img src="screenshots/categories_page.png"  width="280"/>
-## How to add a new feature
+Install Dependencies
 
-1. Create feature folder under `lib/features/<feature>`.
-2. Follow the same data/domain/presentation layout.
-3. Register repository/data source in `dependency_injection.dart`.
-4. Add routes in `config/routing` and import page widgets.
+flutter pub get
 
-## Testing
 
-- Write unit tests for repositories and cubits under `test/`.
-- Use Mockito or fakes for data source isolation.
-- Run: flutter test
+Add Assets
 
-## Troubleshooting
+Place images under assets/images/
 
-- Null-related runtime errors: verify cubit initialization and BlocProvider wiring.
-- Layout overflows: check parent constraints (use SizedBox, Expanded, or shrinkWrap for nested scrollables).
-- API errors: enable logs in Dio or inspect ApiConsumer responses.
+Register them in pubspec.yaml if necessary
 
-## Contributing
+Run the App
 
-- Follow the existing architecture and naming conventions.
-- Keep widgets small and reusable.
-- Open issues for bugs; create feature branches for PRs.
+flutter run -d <device-id>
+# Example:
+flutter run -d windows
 
-## License
+🧰 Common Commands
+Action	Command
+Analyze code	flutter analyze
+Format code	flutter format .
+Run tests	flutter test
+Rebuild generated files	flutter pub run build_runner build --delete-conflicting-outputs
+⚙️ Configuration Overview
 
-- Add your project license here (e.g., MIT).
+API Settings: lib/core/api/ and lib/core/api/end_points.dart
+
+Dependency Injection: lib/core/di/dependency_injection.dart
+
+Routing: lib/config/routing/app_router.dart & lib/config/routing/routes.dart
+
+🗂️ Project Structure
+lib/
+ ├── core/              # Shared utilities, API, DI, widgets
+ ├── config/            # App theme, routing, localization setup
+ └── features/          # Feature-based modules
+      ├── <feature>/
+      │    ├── data/          # Models, data sources, repository implementations
+      │    ├── domain/        # Entities, repositories, use cases
+      │    └── presentation/  # Cubits/BLoCs, pages, widgets
+
+🧩 Adding a New Feature
+
+Create a new folder under lib/features/<feature_name>/
+
+Follow the same data, domain, and presentation layer structure
+
+Register dependencies in dependency_injection.dart
+
+Add your routes under config/routing/
+
+Connect your Cubit/BLoC in the widget tree
+
+🧪 Testing
+
+Write unit tests for repositories and cubits under /test
+
+Use Mockito or fake classes for isolating data sources
+
+Run tests with:
+
+flutter test
+
+🖼️ Screenshots
+		
+<img src="screenshots/splash_page.png" width="280"/>	<img src="screenshots/login_page.png" width="280"/>	<img src="screenshots/register_page.png" width="280"/>
+<img src="screenshots/home_page.png" width="280"/>	<img src="screenshots/products_page.png" width="280"/>	<img src="screenshots/categories_page.png" width="280"/>
+🧩 Troubleshooting
+Issue	Possible Fix
+Null runtime errors	Check Cubit initialization and BlocProvider wiring
+Layout overflows	Review widget constraints; use Expanded, SizedBox, or shrinkWrap
+API request failures	Enable logging in Dio or inspect ApiConsumer responses
+🤝 Contributing Guidelines
+
+Follow the existing architecture and naming conventions
+
+Keep widgets small, reusable, and testable
+
+Use feature branches and open pull requests for new contributions
+
+Report issues or feature requests via GitHub Issues
+
+📜 License
+
+This project is distributed under the terms of the MIT License.
+Feel free to use and modify it for your own projects.
