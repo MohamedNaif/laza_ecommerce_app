@@ -11,15 +11,17 @@ class FilterIcon extends StatelessWidget {
   });
   final Function()? onTap;
   final String svgIcon;
+  @override
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: AppColors.primary100,
+          color: AppColors.white50,
 
           borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: AppColors.grayscaleBorder),
         ),
         child: SvgPicture.asset(
           svgIcon,

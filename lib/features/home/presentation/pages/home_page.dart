@@ -93,11 +93,15 @@ class CustomAppAppbar extends StatelessWidget implements PreferredSizeWidget {
       leading: Padding(
         padding: const EdgeInsets.only(right: 16),
 
-        child: Image.asset(
-          AppAssets.logoImage,
-          width: 100,
+        child: SvgPicture.asset(
+          AppAssets.logo,
+          width: 80,
           height: 32,
-          fit: BoxFit.cover,
+          colorFilter: const ColorFilter.mode(
+            AppColors.primary1,
+            BlendMode.srcIn,
+          ),
+          fit: BoxFit.scaleDown,
         ),
       ),
 
@@ -106,7 +110,7 @@ class CustomAppAppbar extends StatelessWidget implements PreferredSizeWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16.0),
           child: InkWell(
             borderRadius: BorderRadius.circular(50),
-            overlayColor: MaterialStateProperty.all(Colors.transparent),
+            overlayColor: WidgetStateProperty.all(Colors.transparent),
             onTap: () => context.push(Routes.notification),
             child: Stack(
               children: [
@@ -123,7 +127,7 @@ class CustomAppAppbar extends StatelessWidget implements PreferredSizeWidget {
                     AppAssets.appbarNotificationIcon,
                     width: 28,
                     height: 28,
-                    color: AppColors.primary900,
+                    color: AppColors.primary1,
                   ),
                 ),
 
